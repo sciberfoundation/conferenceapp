@@ -69,20 +69,20 @@ export const LeafletMapView = forwardRef<LeafletMapRef, LeafletMapViewProps>(({
   }));
 
   const markerColors: Record<string, string> = {
-    venue: '#142642',     // Deep Navy
-    building: '#2c527a',  // Slate Navy
-    room: '#b58846',      // Warm Gold
-    stop: '#247347',      // Forest Green
-    geofence: '#b42332',  // Crimson
-    facility: '#1f3a5c',  // Mid Navy
-    amenity: '#b58846',   // Warm Gold
-    user: '#2c527a',      // Slate Navy
+    venue: '#4f46e5',     // Indigo
+    building: '#7c3aed',  // Purple
+    room: '#ea580c',      // Orange
+    stop: '#059669',      // Emerald
+    geofence: '#dc2626',  // Red
+    facility: '#0891b2',  // Cyan
+    amenity: '#d97706',   // Amber
+    user: '#4f46e5',      // Primary Indigo
   };
 
   const htmlContent = useMemo(() => {
     const markersJson = JSON.stringify(markers);
     const polylineJson = JSON.stringify(polyline ? polyline.coordinates : []);
-    const polylineColor = polyline?.color || '#142642';
+    const polylineColor = polyline?.color || '#4f46e5';
     const polylineWeight = polyline?.weight || 5;
     const geofenceJson = JSON.stringify(geofenceCircle);
     const userLocJson = JSON.stringify(userLocation);

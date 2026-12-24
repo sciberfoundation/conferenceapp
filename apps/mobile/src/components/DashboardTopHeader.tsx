@@ -6,7 +6,7 @@ import {
   TouchableOpacity,
 } from 'react-native';
 import { Bell, ChevronDown, MessageSquare } from 'lucide-react-native';
-import { borderRadius, shadows, spacing, useAppTheme, type ThemeColors, type ThemeTypography } from '../theme';
+import { borderRadius, spacing, useAppTheme, type ThemeColors, type ThemeTypography } from '../theme';
 
 interface DashboardTopHeaderProps {
   conferenceName: string;
@@ -39,7 +39,6 @@ export const DashboardTopHeader: React.FC<DashboardTopHeaderProps> = ({
 
   return (
     <View style={styles.container}>
-      {/* Brand Mark & Conference Selector Pill (matches web topbar) */}
       <TouchableOpacity
         activeOpacity={0.75}
         onPress={onSwitchConference}
@@ -52,11 +51,10 @@ export const DashboardTopHeader: React.FC<DashboardTopHeaderProps> = ({
         </View>
         <View style={styles.titleWrap}>
           <View style={styles.codeRow}>
-            <View style={styles.statusDot} />
             <Text style={styles.editionCodeText} numberOfLines={1}>
               {editionCode}
             </Text>
-            <ChevronDown size={13} color={colors.textMuted} strokeWidth={2} />
+            <ChevronDown size={14} color={colors.textSecondary} strokeWidth={2.2} />
           </View>
           <Text style={styles.conferenceNameText} numberOfLines={1}>
             {conferenceName}
@@ -64,7 +62,6 @@ export const DashboardTopHeader: React.FC<DashboardTopHeaderProps> = ({
         </View>
       </TouchableOpacity>
 
-      {/* Action Controls (matches web .icon-button & .profile-button) */}
       <View style={styles.actionsRow}>
         <TouchableOpacity
           activeOpacity={0.75}
@@ -73,7 +70,7 @@ export const DashboardTopHeader: React.FC<DashboardTopHeaderProps> = ({
           accessibilityRole="button"
           accessibilityLabel={`Notifications, ${totalUnread} unread`}
         >
-          <Bell size={17} color={colors.textSecondary} strokeWidth={1.9} />
+          <Bell size={18} color={colors.textPrimary} strokeWidth={2} />
           {totalUnread > 0 && (
             <View style={styles.badge}>
               <Text style={styles.badgeText}>
@@ -90,7 +87,7 @@ export const DashboardTopHeader: React.FC<DashboardTopHeaderProps> = ({
           accessibilityRole="button"
           accessibilityLabel="Helpdesk and Support"
         >
-          <MessageSquare size={17} color={colors.textSecondary} strokeWidth={1.9} />
+          <MessageSquare size={18} color={colors.textPrimary} strokeWidth={2} />
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -124,13 +121,12 @@ const createStyles = (
       backgroundColor: colors.surface,
       borderBottomWidth: 1,
       borderBottomColor: colors.border,
-      minHeight: 60,
     },
     conferenceSelector: {
       flexDirection: 'row',
       alignItems: 'center',
       flex: 1,
-      minHeight: 40,
+      minHeight: 42,
       marginRight: spacing.sm,
       paddingVertical: 2,
     },
@@ -138,16 +134,20 @@ const createStyles = (
       width: 36,
       height: 36,
       borderRadius: borderRadius.md,
-      backgroundColor: colors.brand900,
+      backgroundColor: colors.primary,
       alignItems: 'center',
       justifyContent: 'center',
-      marginRight: spacing.sm + 2,
-      ...(isDark ? {} : shadows.card),
+      marginRight: spacing.sm,
+      shadowColor: colors.primary,
+      shadowOffset: { width: 0, height: 2 },
+      shadowOpacity: 0.2,
+      shadowRadius: 4,
+      elevation: 2,
     },
     logoChar: {
       color: '#ffffff',
-      fontSize: 16,
-      fontWeight: '700',
+      fontSize: 17,
+      fontWeight: '800',
     },
     titleWrap: {
       flex: 1,
@@ -156,18 +156,12 @@ const createStyles = (
     codeRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 5,
-    },
-    statusDot: {
-      width: 7,
-      height: 7,
-      borderRadius: 4,
-      backgroundColor: colors.accent,
+      gap: 4,
     },
     editionCodeText: {
-      fontSize: 13.5,
+      fontSize: 14,
       fontWeight: '700',
-      color: colors.brand950,
+      color: colors.textPrimary,
       letterSpacing: -0.2,
       flexShrink: 1,
     },
@@ -175,7 +169,7 @@ const createStyles = (
       ...typography.caption,
       fontSize: 11.5,
       lineHeight: 15,
-      color: colors.textMuted,
+      color: colors.textSecondary,
       fontWeight: '500',
     },
     actionsRow: {
@@ -184,20 +178,18 @@ const createStyles = (
       gap: spacing.xs + 2,
     },
     iconButton: {
-      width: 36,
-      height: 36,
-      borderRadius: borderRadius.md,
+      width: 40,
+      height: 40,
+      borderRadius: borderRadius.full,
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: colors.surface,
-      borderWidth: 1,
-      borderColor: colors.border,
+      backgroundColor: isDark ? '#1e293b' : colors.surfaceSubtle,
       position: 'relative',
     },
     badge: {
       position: 'absolute',
-      top: -4,
-      right: -4,
+      top: 0,
+      right: 0,
       minWidth: 16,
       height: 16,
       borderRadius: borderRadius.full,
@@ -217,18 +209,16 @@ const createStyles = (
       marginLeft: 2,
     },
     avatarCircle: {
-      width: 36,
-      height: 36,
+      width: 34,
+      height: 34,
       borderRadius: borderRadius.full,
       backgroundColor: colors.primaryLight,
       alignItems: 'center',
       justifyContent: 'center',
-      borderWidth: 1,
-      borderColor: colors.border,
     },
     avatarInitials: {
       fontSize: 12.5,
-      fontWeight: '700',
+      fontWeight: '800',
       color: colors.primaryText,
     },
   });

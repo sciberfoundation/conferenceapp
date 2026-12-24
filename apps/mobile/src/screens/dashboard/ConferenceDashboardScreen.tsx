@@ -127,13 +127,13 @@ export const ConferenceDashboardScreen: React.FC<ConferenceDashboardScreenProps>
 
   const participantInitials = getInitials(user?.name);
 
-  // 3-Column Module Grid Items aligned with Web App institutional palette
+  // 3-Column Module Grid Items matching Participant Web App color scheme
   const gridModules: ModuleGridTileItem[] = [
     {
       id: 'schedule',
       title: 'Programme & Schedule',
-      icon: <ScheduleIcon color={colors.primaryText} size={23} />,
-      iconTintBg: colors.primaryLight,
+      icon: <ScheduleIcon color="#4f46e5" size={24} />,
+      iconTintBg: '#eef2ff',
       badge: null,
       enabled: true,
       onPress: () => navigation.navigate('Schedule', { conferenceEditionId }),
@@ -142,8 +142,8 @@ export const ConferenceDashboardScreen: React.FC<ConferenceDashboardScreenProps>
     {
       id: 'announcements',
       title: 'Announcements',
-      icon: <FeedIcon color={colors.brand700} size={23} />,
-      iconTintBg: colors.primaryLight,
+      icon: <FeedIcon color="#0284c7" size={24} />,
+      iconTintBg: '#e0f2fe',
       badge: announcementUnreadCount > 0 ? `${announcementUnreadCount} new` : null,
       badgeVariant: 'primary',
       enabled: true,
@@ -153,8 +153,8 @@ export const ConferenceDashboardScreen: React.FC<ConferenceDashboardScreenProps>
     {
       id: 'attendance',
       title: 'Attendance & Digital Pass',
-      icon: <DigitalBadgeIcon color={colors.successText} size={23} />,
-      iconTintBg: colors.successLight,
+      icon: <DigitalBadgeIcon color="#059669" size={24} />,
+      iconTintBg: '#ecfdf5',
       badge: null,
       enabled: true,
       onPress: () => navigation.navigate('Attendance', { conferenceEditionId }),
@@ -163,8 +163,8 @@ export const ConferenceDashboardScreen: React.FC<ConferenceDashboardScreenProps>
     {
       id: 'venues',
       title: 'Venue Map',
-      icon: <VenueMapIcon color={colors.primaryText} size={23} />,
-      iconTintBg: colors.primaryLight,
+      icon: <VenueMapIcon color="#2563eb" size={24} />,
+      iconTintBg: '#eff6ff',
       badge: null,
       enabled: true,
       onPress: () => navigation.navigate('Venues', { conferenceEditionId }),
@@ -173,8 +173,8 @@ export const ConferenceDashboardScreen: React.FC<ConferenceDashboardScreenProps>
     {
       id: 'surveys',
       title: 'Feedback & Surveys',
-      icon: <SurveyIcon color={colors.warningText} size={23} />,
-      iconTintBg: colors.accentLight,
+      icon: <SurveyIcon color="#7c3aed" size={24} />,
+      iconTintBg: '#f5f3ff',
       badge: null,
       enabled: true,
       onPress: () => navigation.navigate('Surveys', { conferenceEditionId }),
@@ -183,8 +183,8 @@ export const ConferenceDashboardScreen: React.FC<ConferenceDashboardScreenProps>
     {
       id: 'people',
       title: 'Speakers & People',
-      icon: <PeopleIcon color={colors.brand700} size={23} />,
-      iconTintBg: colors.primaryLight,
+      icon: <PeopleIcon color="#0891b2" size={24} />,
+      iconTintBg: '#ecfeff',
       badge: null,
       enabled: true,
       onPress: () => navigation.navigate('Schedule', { conferenceEditionId }),
@@ -193,8 +193,8 @@ export const ConferenceDashboardScreen: React.FC<ConferenceDashboardScreenProps>
     {
       id: 'certificates',
       title: 'My Certificates',
-      icon: <CertificateIcon color={colors.warningText} size={22} />,
-      iconTintBg: colors.accentLight,
+      icon: <CertificateIcon color="#4f46e5" size={22} />,
+      iconTintBg: '#eef2ff',
       badge: null,
       enabled: true,
       onPress: () => navigation.navigate('MyCertificates', { conferenceEditionId }),
@@ -203,8 +203,8 @@ export const ConferenceDashboardScreen: React.FC<ConferenceDashboardScreenProps>
     {
       id: 'helpdesk',
       title: 'Help & Support',
-      icon: <InfoDeskIcon color={colors.errorText} size={23} />,
-      iconTintBg: colors.errorLight,
+      icon: <InfoDeskIcon color="#e11d48" size={24} />,
+      iconTintBg: '#ffe4e6',
       badge: null,
       enabled: true,
       onPress: () => navigation.navigate('HelpdeskDashboard', { conferenceEditionId }),
@@ -213,8 +213,8 @@ export const ConferenceDashboardScreen: React.FC<ConferenceDashboardScreenProps>
     {
       id: 'profile',
       title: 'Profile & Settings',
-      icon: <ProfileIcon color={colors.textSecondary} size={23} />,
-      iconTintBg: colors.surfaceMuted,
+      icon: <ProfileIcon color="#475569" size={24} />,
+      iconTintBg: '#f1f5f9',
       badge: null,
       enabled: true,
       onPress: () => navigation.navigate('Profile', { conferenceEditionId }),

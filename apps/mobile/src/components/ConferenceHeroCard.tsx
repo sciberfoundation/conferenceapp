@@ -9,6 +9,8 @@ import {
 import { Calendar, ChevronRight, MapPin } from 'lucide-react-native';
 import { borderRadius, shadows, spacing, useAppTheme, type ThemeColors, type ThemeTypography } from '../theme';
 
+const DEFAULT_CONFERENCE_BANNER = require('../assets/conference-banner.jpg');
+
 interface ConferenceHeroCardProps {
   name: string;
   editionCode: string;
@@ -65,26 +67,20 @@ export const ConferenceHeroCard: React.FC<ConferenceHeroCardProps> = ({
         accessibilityRole="button"
         accessibilityLabel={`${name}, ${locationText}, tap to switch or view conference details`}
       >
-        {Boolean(coverImageUrl) && (
-          <>
-            <Image
-              source={{ uri: coverImageUrl! }}
-              style={styles.coverImage}
-              resizeMode="cover"
-            />
-            <View style={styles.coverScrim} />
-          </>
-        )}
+        {/* Banner Artwork Header matching Participant Web App */}
+        <View style={styles.bannerContainer}>
+          <Image
+            source={coverImageUrl ? { uri: coverImageUrl } : DEFAULT_CONFERENCE_BANNER}
+            style={styles.coverImage}
+            resizeMode="cover"
+          />
 
-        {/* Top Accent Strip & Edition Status (mirrors web .welcome-panel) */}
-        <View style={styles.topRow}>
-          <Text style={styles.eyebrow}>ACTIVE EDITION</Text>
-          <View style={styles.pillsRow}>
+          <View style={styles.bannerOverlay}>
             <View style={styles.editionPill}>
-              <View style={[styles.goldDot, isLive && styles.liveDot]} />
               <Text style={styles.editionPillText}>{editionCode}</Text>
             </View>
-            <View style={styles.statusPill}>
+            <View style={[styles.statusPill, isLive ? styles.statusLive : styles.statusUpcoming]}>
+              <View style={styles.statusDot} />
               <Text style={styles.statusPillText}>
                 {isLive ? 'LIVE NOW' : status}
               </Text>
@@ -92,27 +88,27 @@ export const ConferenceHeroCard: React.FC<ConferenceHeroCardProps> = ({
           </View>
         </View>
 
-        {/* Title & Switch Indicator */}
-        <View style={styles.titleRow}>
-          <Text style={styles.conferenceTitle} numberOfLines={2}>
-            {name}
-          </Text>
-          <View style={styles.chevronWrap}>
-            <ChevronRight size={17} color={colors.heroText} strokeWidth={2} />
+        {/* Content Section */}
+        <View style={styles.infoContainer}>
+          <View style={styles.titleRow}>
+            <Text style={styles.conferenceTitle} numberOfLines={1}>
+              {name}
+            </Text>
+            <View style={styles.chevronWrap}>
+              <ChevronRight size={18} color={colors.textMuted} strokeWidth={2.2} />
+            </View>
           </View>
-        </View>
 
-        {/* Venue & Date Metadata */}
-        <View style={styles.metaStack}>
           <View style={styles.metaRow}>
-            <MapPin size={13} color={colors.heroEyebrow} strokeWidth={2} />
+            <MapPin size={13} color={colors.error} strokeWidth={2.1} />
             <Text style={styles.locationText} numberOfLines={1}>
-              {locationText}
+              {locationText.toUpperCase()}
             </Text>
           </View>
+
           {datesFormatted ? (
             <View style={styles.metaRow}>
-              <Calendar size={13} color={colors.heroMuted} strokeWidth={2} />
+              <Calendar size={13} color={colors.textMuted} strokeWidth={2.1} />
               <Text style={styles.dateText} numberOfLines={1}>
                 {datesFormatted}
               </Text>
@@ -126,145 +122,127 @@ export const ConferenceHeroCard: React.FC<ConferenceHeroCardProps> = ({
 
 const createStyles = (
   colors: ThemeColors,
-  _typography: ThemeTypography,
+  typography: ThemeTypography,
   isDark: boolean,
 ) =>
   StyleSheet.create({
     outerContainer: {
       paddingHorizontal: spacing.md,
-      paddingTop: spacing.md,
-      paddingBottom: spacing.sm,
+      paddingTop: spacing.xs,
+      paddingBottom: spacing.sm + 2,
     },
     card: {
-      backgroundColor: colors.heroBg,
-      borderRadius: borderRadius.lg,
+      backgroundColor: colors.surface,
+      borderRadius: borderRadius.xl,
       overflow: 'hidden',
-      paddingHorizontal: spacing.lg,
-      paddingVertical: spacing.lg,
       borderWidth: 1,
-      borderColor: isDark ? colors.heroBorder : colors.brand800,
-      ...(isDark ? {} : shadows.elevated),
+      borderColor: colors.border,
+      ...(isDark ? {} : shadows.card),
+    },
+    bannerContainer: {
+      height: 98,
+      width: '100%',
+      backgroundColor: isDark ? '#1e293b' : '#e2e8f0',
+      overflow: 'hidden',
       position: 'relative',
     },
     coverImage: {
-      position: 'absolute',
-      top: 0,
-      right: 0,
-      bottom: 0,
-      left: 0,
       width: '100%',
       height: '100%',
-      opacity: 0.25,
     },
-    coverScrim: {
+    bannerOverlay: {
       position: 'absolute',
       top: 0,
+      left: 0,
       right: 0,
       bottom: 0,
-      left: 0,
-      backgroundColor: 'rgba(20, 38, 66, 0.72)',
-    },
-    topRow: {
+      backgroundColor: 'rgba(15, 23, 42, 0.14)',
       flexDirection: 'row',
-      alignItems: 'center',
+      alignItems: 'flex-start',
       justifyContent: 'space-between',
-      gap: spacing.sm,
-      marginBottom: spacing.sm,
-    },
-    eyebrow: {
-      fontSize: 10.5,
-      fontWeight: '700',
-      letterSpacing: 1.25,
-      color: colors.heroEyebrow,
-    },
-    pillsRow: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      gap: spacing.xs + 2,
+      padding: spacing.sm,
     },
     editionPill: {
+      backgroundColor: 'rgba(15, 23, 42, 0.78)',
+      paddingHorizontal: spacing.sm + 2,
+      paddingVertical: 4,
+      borderRadius: borderRadius.sm,
+    },
+    editionPillText: {
+      color: '#ffffff',
+      fontSize: 11,
+      fontWeight: '700',
+      letterSpacing: 0.4,
+    },
+    statusPill: {
       flexDirection: 'row',
       alignItems: 'center',
-      borderWidth: 1,
-      borderColor: colors.heroBorder,
-      backgroundColor: 'rgba(255, 255, 255, 0.08)',
-      paddingHorizontal: spacing.sm + 1,
+      paddingHorizontal: spacing.sm + 2,
       paddingVertical: 4,
-      borderRadius: borderRadius.md,
-      gap: 6,
+      borderRadius: borderRadius.full,
+      gap: 5,
     },
-    goldDot: {
+    statusLive: {
+      backgroundColor: '#059669',
+    },
+    statusUpcoming: {
+      backgroundColor: '#d97706',
+    },
+    statusDot: {
       width: 6,
       height: 6,
       borderRadius: 3,
-      backgroundColor: colors.heroEyebrow,
-    },
-    liveDot: {
-      backgroundColor: '#4ade80',
-    },
-    editionPillText: {
-      color: colors.heroText,
-      fontSize: 11,
-      fontWeight: '600',
-      letterSpacing: 0.3,
-    },
-    statusPill: {
-      paddingHorizontal: spacing.sm,
-      paddingVertical: 4,
-      borderRadius: borderRadius.full,
-      backgroundColor: 'rgba(212, 183, 127, 0.16)',
-      borderWidth: 1,
-      borderColor: 'rgba(212, 183, 127, 0.35)',
+      backgroundColor: '#ffffff',
     },
     statusPillText: {
-      color: colors.heroEyebrow,
-      fontSize: 9.5,
+      color: '#ffffff',
+      fontSize: 10.5,
       fontWeight: '700',
-      letterSpacing: 0.5,
+      letterSpacing: 0.4,
+    },
+    infoContainer: {
+      paddingHorizontal: spacing.md,
+      paddingVertical: spacing.md - 2,
     },
     titleRow: {
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'space-between',
-      gap: spacing.sm,
-      marginBottom: spacing.sm + 2,
+      marginBottom: 4,
     },
     conferenceTitle: {
-      fontSize: 19,
-      lineHeight: 25,
+      ...typography.h3,
+      fontSize: 16.5,
       fontWeight: '700',
-      color: colors.heroText,
+      color: colors.textPrimary,
       flex: 1,
-      letterSpacing: -0.35,
+      marginRight: spacing.sm,
+      letterSpacing: -0.25,
     },
     chevronWrap: {
-      width: 30,
-      height: 30,
-      borderRadius: borderRadius.md,
-      backgroundColor: 'rgba(255, 255, 255, 0.1)',
-      borderWidth: 1,
-      borderColor: colors.heroBorder,
+      width: 24,
+      height: 24,
       alignItems: 'center',
       justifyContent: 'center',
-    },
-    metaStack: {
-      gap: 5,
     },
     metaRow: {
       flexDirection: 'row',
       alignItems: 'center',
-      gap: 7,
+      gap: 6,
+      marginTop: 2,
     },
     locationText: {
-      fontSize: 12.5,
-      fontWeight: '500',
-      color: colors.heroMuted,
+      fontSize: 11,
+      fontWeight: '600',
+      letterSpacing: 0.3,
+      color: colors.textSecondary,
       flex: 1,
     },
     dateText: {
-      fontSize: 12,
+      ...typography.caption,
+      color: colors.textSecondary,
       fontWeight: '500',
-      color: colors.heroMuted,
+      fontSize: 11.5,
       flex: 1,
     },
   });
